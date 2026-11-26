@@ -1,4 +1,4 @@
-/**
+    /**
  * Mockups Brand Identity Audit - BEFORE Fixes
  * Captures current state: old slate-blue/navy/cyan colors, contrast issues
  * Tests: /mockups list, /mockups/detail, Admin > Mockups

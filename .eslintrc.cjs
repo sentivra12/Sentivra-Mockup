@@ -12,6 +12,9 @@ module.exports = {
   settings: { react: { version: '18.2' } },
   plugins: [],
   rules: {
+    // Catch undefined variables (prevents crashes like LucideIcons/Sparkles)
+    'no-undef': 'error',
+    'react/jsx-no-undef': 'error',
     // Make hooks rules strict to catch dependency issues
     'react-hooks/rules-of-hooks': 'error',
     'react-hooks/exhaustive-deps': 'warn',

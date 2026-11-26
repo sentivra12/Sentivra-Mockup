@@ -367,7 +367,7 @@ const ServiceDetailPage = () => {
                 className="inline-flex items-center gap-2 text-primary font-semibold hover:gap-3 transition-all group"
               >
                 <span>{isRTL ? 'عرض كل الخدمات' : 'View All Services'}</span>
-                <LucideIcons.ArrowRight className={`w-5 h-5 ${isRTL ? 'rotate-180 group-hover:-translate-x-1' : 'group-hover:translate-x-1'} transition-transform`} />
+                <ArrowRight className={`w-5 h-5 ${isRTL ? 'rotate-180 group-hover:-translate-x-1' : 'group-hover:translate-x-1'} transition-transform`} />
               </Link>
             </div>
           </Container>

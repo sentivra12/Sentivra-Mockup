@@ -21,6 +21,7 @@ const MockupDetailPage = lazy(lazyWithRetry(() => import('@/pages/MockupDetailPa
 const AboutPage = lazy(lazyWithRetry(() => import('@/pages/AboutPage')));
 const ContactPage = lazy(lazyWithRetry(() => import('@/pages/ContactPage')));
 const ServiceDetailPage = lazy(lazyWithRetry(() => import('@/pages/ServiceDetailPage')));
+const ServiceDetailPagePremium = lazy(lazyWithRetry(() => import('@/pages/ServiceDetailPagePremium')));
 const NotFoundPage = lazy(lazyWithRetry(() => import('@/pages/NotFoundPage')));
 
 // Lazy load admin components with retry for stale chunks
@@ -36,6 +37,7 @@ const ClientLogosPage = lazy(lazyWithRetry(() => import('@/admin/pages/ClientLog
 const MarqueeItemsPage = lazy(lazyWithRetry(() => import('@/admin/pages/MarqueeItemsPage')));
 const StatsPage = lazy(lazyWithRetry(() => import('@/admin/pages/StatsPage')));
 const AdminMockupsPage = lazy(lazyWithRetry(() => import('@/features/mockups/AdminMockupsPage')));
+const OptimizeImagesPage = lazy(lazyWithRetry(() => import('@/admin/pages/OptimizeImagesPage')));
 const MockupCategoriesPage = lazy(lazyWithRetry(() => import('@/admin/pages/MockupCategoriesPage')));
 const HeroSectionPage = lazy(lazyWithRetry(() => import('@/admin/pages/HeroSectionPage')));
 const FAQsPage = lazy(lazyWithRetry(() => import('@/admin/pages/FAQsPage')));
@@ -119,7 +121,8 @@ function App() {
                     <Route path="/services" element={<ServicesPageRound2 />} />
                     <Route path="/services-round1" element={<ServicesPageRound1 />} />
                     <Route path="/services-old" element={<ServicesPage />} />
-                    <Route path="/services/:slug" element={<ServiceDetailPage />} />
+                    <Route path="/services/:slug" element={<ServiceDetailPagePremium />} />
+                    <Route path="/services-detail-old/:slug" element={<ServiceDetailPage />} />
                     {/* Redirect old Our Work routes to Mockups (showcases our design work) */}
                     <Route path="/our-work" element={<Navigate to="/mockups" replace />} />
                     <Route path="/our-work/*" element={<Navigate to="/mockups" replace />} />
@@ -150,8 +153,9 @@ function App() {
               <Route path="settings" element={<SiteSettingsPage />} />
               <Route path="hero" element={<HeroSectionPage />} />
               <Route path="services" element={<AdminServicesPage />} />
-              <Route path="projects" element={<AdminProjectsPage />} />
               <Route path="mockups" element={<AdminMockupsPage />} />
+              <Route path="optimize-images" element={<OptimizeImagesPage />} />
+              <Route path="mockup-categories" element={<MockupCategoriesPage />} />
               <Route path="mockup-categories" element={<MockupCategoriesPage />} />
               <Route path="testimonials" element={<TestimonialsPage />} />
               <Route path="client-logos" element={<ClientLogosPage />} />

@@ -19,10 +19,10 @@ const Footer = () => {
   const { data: siteSettings } = useSiteSettings();
   const { data: services = [] } = useServices();
 
-  const publishedServices = services.filter(s => s.is_active).slice(0, 5);
+  const publishedServices = services.filter(s => s.is_active);
 
-  const email    = siteSettings?.primary_email  || 'info@sentivra.com';
-  const phone    = siteSettings?.primary_phone  || '+20 123 456 7890';
+  const email    = siteSettings?.primary_email  || 'info@sentivra-tech.com';
+  const phone    = siteSettings?.primary_phone  || '01035141388';
   const loc      = siteSettings?.location       || t('footer.location');
   const tagline  = language === 'ar'
     ? (siteSettings?.footer_description_ar || t('footer.tagline'))

@@ -387,7 +387,7 @@ const CodeCard = ({ animate }) => {
       backdropFilter:'blur(14px)',
       boxShadow:'0 10px 32px rgba(0,0,0,0.42)',
       borderRadius:10, overflow:'hidden',
-    }} aria-hidden="true">
+    }} aria-hidden="true" dir="ltr">
       {/* Window chrome */}
       <div style={{ display:'flex',alignItems:'center',gap:5,padding:'6px 10px',borderBottom:'1px solid rgba(255,255,255,0.05)' }}>
         {[['rgba(239,68,68,0.70)'],['rgba(234,179,8,0.70)'],['rgba(34,197,94,0.70)']].map(([c],i)=>(
@@ -424,7 +424,7 @@ const DashboardCard = ({ animate }) => {
       backdropFilter:'blur(14px)',
       boxShadow:'0 10px 28px rgba(0,0,0,0.42)',
       borderRadius:10, overflow:'hidden',
-    }} aria-hidden="true">
+    }} aria-hidden="true" dir="ltr">
       {/* Header row */}
       <div style={{ display:'flex',alignItems:'center',justifyContent:'space-between',marginBottom:7 }}>
         <div style={{ display:'flex',alignItems:'center',gap:4 }}>
@@ -460,7 +460,7 @@ const DashboardCard = ({ animate }) => {
 };
 
 /* ─── Chat card ─────────────────────────────────────────────────────────── */
-const ChatCard = ({ animate }) => (
+const ChatCard = ({ animate, isRTL }) => (
   <div style={{
     width:166, padding:'8px 10px 10px',
     background:'rgba(2,28,22,0.92)',
@@ -468,7 +468,7 @@ const ChatCard = ({ animate }) => (
     backdropFilter:'blur(14px)',
     boxShadow:'0 10px 28px rgba(0,0,0,0.42)',
     borderRadius:10, overflow:'hidden',
-  }} aria-hidden="true">
+  }} aria-hidden="true" dir={isRTL ? 'rtl' : 'ltr'}>
     {/* Header */}
     <div style={{ display:'flex',alignItems:'center',gap:6,marginBottom:8 }}>
       <div style={{ width:20,height:20,borderRadius:7,background:'rgba(13,158,130,0.30)',display:'flex',alignItems:'center',justifyContent:'center',flexShrink:0 }}>
@@ -479,11 +479,13 @@ const ChatCard = ({ animate }) => (
         ...(animate?{animation:'live-pulse 2s ease-in-out infinite'}:{opacity:1}) }} />
     </div>
     {/* Message bubble */}
-    <div style={{ background:'rgba(13,158,130,0.18)',borderRadius:'0 8px 8px 8px',padding:'5px 8px',maxWidth:'88%',marginBottom:7 }}>
-      <span style={{ fontSize:11,color:'rgba(255,255,255,0.90)',lineHeight:1.4 }}>How can I help you?</span>
+    <div style={{ background:'rgba(13,158,130,0.18)',borderRadius: isRTL ? '8px 0 8px 8px' : '0 8px 8px 8px',padding:'5px 8px',maxWidth:'88%',marginBottom:7 }}>
+      <span style={{ fontSize:11,color:'rgba(255,255,255,0.90)',lineHeight:1.4 }}>
+        {isRTL ? 'كيف أقدر أساعدك؟' : 'How can I help you?'}
+      </span>
     </div>
     {/* Typing dots */}
-    <div style={{ display:'inline-flex',alignItems:'center',gap:4,background:'rgba(13,158,130,0.12)',borderRadius:'0 8px 8px 8px',padding:'5px 10px' }}>
+    <div style={{ display:'inline-flex',alignItems:'center',gap:4,background:'rgba(13,158,130,0.12)',borderRadius: isRTL ? '8px 0 8px 8px' : '0 8px 8px 8px',padding:'5px 10px' }}>
       {[0,1,2].map(i=>(
         <span key={i} style={{ width:6,height:6,borderRadius:'50%',background:'#55C8B1',
           ...(animate?{animation:`typing-dot 1.4s ease-in-out ${i*0.2}s infinite`}:{opacity:1}) }} />
@@ -735,7 +737,7 @@ export default function HeroVisual({ services = [], isRTL = false }) {
             position:'absolute', right:8, top:16, zIndex:20,
             ...(animate && !paused ? { animation:'float 7.5s ease-in-out 0.9s infinite', willChange:'transform' } : {}),
           }}>
-            <ChatCard animate={animate && !paused} />
+            <ChatCard animate={animate && !paused} isRTL={isRTL} />
           </div>
 
           {/* L22: Dashboard — bottom-left (8,392), clear of laptop left=130, clear of code card bottom=122 */}

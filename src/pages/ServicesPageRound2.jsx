@@ -36,9 +36,9 @@ import {
   useSiteSettings 
 } from '@/hooks/useContent';
 import ServicesHeroConstellationRound3 from '@/components/services/ServicesHeroConstellationRound3';
-import ServicesBentoGrid from '@/components/services/ServicesBentoGrid';
-import HowWeWorkTimeline from '@/components/services/HowWeWorkTimeline';
-import WhyUsCompact from '@/components/services/WhyUsCompact';
+import ServicesBentoGridPremium from '@/components/services/ServicesBentoGridPremium';
+import HowWeWorkTimelinePremium from '@/components/services/HowWeWorkTimelinePremium';
+import WhyUsCompactPremium from '@/components/services/WhyUsCompactPremium';
 import PremiumFAQAccordion from '@/components/mockups/PremiumFAQAccordion';
 import PremiumFinalCTA from '@/components/mockups/PremiumFinalCTA';
 import ScrollProgressBar from '@/components/ui/ScrollProgressBar';
@@ -171,21 +171,21 @@ export default function ServicesPageRound2() {
           siteSettings={siteSettings}
         />
         
-        {/* 2. Services Grid - Bento Layout */}
-        <ServicesBentoGrid 
+        {/* 2. Services Grid - Premium Showcase */}
+        <ServicesBentoGridPremium 
           services={activeServices}
           language={language}
           dir={dir}
         />
         
-        {/* 3. How We Work - Interactive Timeline */}
-        <HowWeWorkTimeline 
+        {/* 3. How We Work - Premium Timeline */}
+        <HowWeWorkTimelinePremium 
           language={language}
           dir={dir}
         />
         
-        {/* 4. Why Us - Compact Tiles */}
-        <WhyUsCompact 
+        {/* 4. Why Us - Premium Bento */}
+        <WhyUsCompactPremium 
           language={language}
           dir={dir}
         />

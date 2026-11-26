@@ -561,7 +561,7 @@ export default function HomeHeroMobile({ hero }) {
   const { data: siteSettings }     = useSiteSettings();
 
   const whatsappNum = useMemo(
-    () => (siteSettings?.whatsapp_number || '201558952126').replace(/\D/g, ''),
+    () => (siteSettings?.whatsapp_number || '01558952126').replace(/\D/g, ''),
     [siteSettings],
   );
 
@@ -806,7 +806,22 @@ export default function HomeHeroMobile({ hero }) {
         style={{ flexShrink:0, paddingInlineStart:20, paddingInlineEnd:20, paddingBottom:16 }}
       >
         <a
-          href={hero?.cta_primary_link || '/contact'}
+          href="#contact"
+          onClick={(e) => {
+            e.preventDefault();
+            // Store current slide service for prefilling
+            const currentSlide = slides[active];
+            if (currentSlide && currentSlide.id !== 'fb') {
+              sessionStorage.setItem('contactPrefillService', currentSlide.title || '');
+            }
+            const contactSection = document.getElementById('contact');
+            if (contactSection) {
+              contactSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+              // Set focus for accessibility
+              contactSection.setAttribute('tabindex', '-1');
+              contactSection.focus();
+            }
+          }}
           style={{
             display:'flex', alignItems:'center', justifyContent:'center', gap:8,
             width:'100%', height:48, borderRadius:24,
@@ -837,7 +852,7 @@ export default function HomeHeroMobile({ hero }) {
           columnGap: 10,
           paddingInlineStart: isRTL ? 16 : 0,
           paddingInlineEnd:   isRTL ? 0  : 16,
-          paddingBottom: 2,
+          paddingBottom: 16,
           position: 'relative',
           zIndex: 10,
         }}

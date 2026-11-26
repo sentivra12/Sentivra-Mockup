@@ -152,9 +152,9 @@ const OurWorkPage = () => {
 
   // Contact data for FAQ sidebar
   const contactData = {
-    email: siteSettings?.primary_email || 'info@sentivra.com',
-    phone: siteSettings?.primary_phone || '+20 123 456 7890',
-    whatsapp: siteSettings?.whatsapp_number || '+20 123 456 7890',
+    email: siteSettings?.primary_email || 'info@sentivra-tech.com',
+    phone: siteSettings?.primary_phone || '01035141388',
+    whatsapp: siteSettings?.whatsapp_number || '01558952126',
     location: siteSettings?.location || (isRTL ? 'القاهرة، مصر' : 'Cairo, Egypt'),
   };
 

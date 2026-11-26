@@ -3,8 +3,8 @@
 // Contact information
 export const contactInfo = {
   email: 'info@sentivra-tech.com',
-  phone: '+20 100 000 0000',
-  whatsapp: '+20 100 000 0000',
+  phone: '01035141388',
+  whatsapp: '01558952126',
   location: 'Cairo, Egypt'
 };
 

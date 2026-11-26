@@ -21,7 +21,7 @@ import PremiumHero from '@/components/home/PremiumHero';
 import PremiumServices from '@/components/home/PremiumServices';
 import PremiumStats from '@/components/home/PremiumStats';
 import PremiumTestimonials from '@/components/home/PremiumTestimonials';
-import PremiumCTA from '@/components/home/PremiumCTA';
+import ContactSection from '@/components/home/ContactSection';
 import PageTransition from '@/components/PageTransition';
 import TrustedBySection from '@/components/sections/TrustedBySection';
 import CompactStats from '@/components/home/CompactStats';
@@ -107,8 +107,8 @@ const HomePage = () => {
       {/* Premium Marquee Band #2 */}
       <PremiumMarqueeBand />
 
-      {/* Premium CTA Section */}
-      <PremiumCTA />
+      {/* Contact Section - New component with form + WhatsApp */}
+      <ContactSection />
     </PageTransition>
   );
 };

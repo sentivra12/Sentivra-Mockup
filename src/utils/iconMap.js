@@ -12,6 +12,7 @@ import {
   Box,
   CheckCircle,
   Code,
+  Code2,
   Cpu,
   Database,
   Folder,
@@ -21,6 +22,7 @@ import {
   Layers,
   Layout,
   LayoutGrid,
+  MessageSquare,
   PackageSearch,
   Rocket,
   Search,
@@ -30,6 +32,7 @@ import {
   TabletSmartphone,
   ThumbsUp,
   Users,
+  Workflow,
   Zap,
 } from 'lucide-react';
 
@@ -43,6 +46,7 @@ export const iconMap = {
   Box,
   CheckCircle,
   Code,
+  Code2,
   Cpu,
   Database,
   Folder,
@@ -53,6 +57,7 @@ export const iconMap = {
   Layers,
   Layout,
   LayoutGrid,
+  MessageSquare,
   PackageSearch,
   Rocket,
   Search,
@@ -62,15 +67,55 @@ export const iconMap = {
   TabletSmartphone,
   ThumbsUp,
   Users,
+  Workflow,
   Zap,
 };
 
 /**
+ * Service-specific icon mapping (matches database icon_name values)
+ */
+export const serviceIconMap = {
+  'web-development': Code2,
+  'mobile-apps': Smartphone,
+  'erp-systems': Layers,
+  'crm-solutions': Workflow,
+  'data-bi': BarChart3,
+  'ai-chatbot': Bot,
+  // Fallback patterns
+  'web': Code2,
+  'mobile': Smartphone,
+  'erp': Layers,
+  'crm': Workflow,
+  'data': BarChart3,
+  'ai': Bot,
+};
+
+/**
  * Get icon component by name with fallback
- * @param {string} iconName - Lucide icon name
+ * @param {string} iconName - Lucide icon name or service slug
  * @param {Component} fallback - Fallback icon (default: Box)
  * @returns {Component} Icon component
  */
 export const getIcon = (iconName, fallback = Box) => {
-  return iconMap[iconName] || fallback;
+  if (!iconName) {
+    if (import.meta.env.DEV) {
+      console.warn('[iconMap] No icon name provided, using fallback');
+    }
+    return fallback;
+  }
+  
+  // Try service-specific mapping first
+  const serviceIcon = serviceIconMap[iconName.toLowerCase()];
+  if (serviceIcon) return serviceIcon;
+  
+  // Try direct lookup
+  const directIcon = iconMap[iconName];
+  if (directIcon) return directIcon;
+  
+  // Log warning in dev
+  if (import.meta.env.DEV) {
+    console.warn(`[iconMap] Icon "${iconName}" not found, using fallback Box`);
+  }
+  
+  return fallback;
 };

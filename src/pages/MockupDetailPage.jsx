@@ -144,7 +144,7 @@ const MockupDetailPage = () => {
   const seoImage = mockup.cover_image_url || mockup.desktop_screenshot_url;
 
   const handleWhatsApp = () => {
-    const phone = siteSettings?.whatsapp_number || '201558952126';
+    const phone = siteSettings?.whatsapp_number || '01558952126';
     const message = isRTL
       ? `مرحباً! أنا مهتم بتصميم "${title}". أريد مناقشة خيارات التخصيص.`
       : `Hello! I'm interested in the "${title}" design. I'd like to discuss customization options.`;

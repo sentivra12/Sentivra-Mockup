@@ -39,9 +39,9 @@ export default function WhatsAppFloat() {
     return () => observer.disconnect();
   }, []);
 
-  // Fallback chain: site settings > hardcoded default (same as old hero button)
+  // Fallback chain: site settings > hardcoded default
   const phoneNumber = useMemo(() => {
-    const num = siteSettings?.whatsapp_number || siteSettings?.whatsapp || siteSettings?.primary_phone || '201558952126';
+    const num = siteSettings?.whatsapp_number || siteSettings?.whatsapp || siteSettings?.primary_phone || '01558952126';
     return String(num).replace(/\D/g, '');
   }, [siteSettings]);
 

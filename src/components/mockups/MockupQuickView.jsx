@@ -151,7 +151,7 @@ const MockupQuickView = ({
   };
 
   const handleWhatsApp = () => {
-    const phoneNumber = siteSettings?.whatsapp_number || '201558952126';
+    const phoneNumber = siteSettings?.whatsapp_number || '01558952126';
     const message = isRTL
       ? `مرحباً! أنا مهتم بتصميم "${title}" من صفحة التصاميم الجاهزة. أريد مناقشة خيارات التخصيص.`
       : `Hello! I'm interested in the "${title}" design from your mockups page. I'd like to discuss customization options.`;

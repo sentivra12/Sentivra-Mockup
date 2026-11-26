@@ -10,9 +10,9 @@ VALUES (
   'Sentivra',
   NULL, -- Add logo later in media
   'From Ideas to Real Digital Products',
-  'info@sentivra.com',
-  '+1 (555) 123-4567',
-  '+1234567890',
+  'info@sentivra-tech.com',
+  '01035141388',
+  '01558952126',
   'Your Location Here',
   'https://www.linkedin.com/company/sentivra'
 );

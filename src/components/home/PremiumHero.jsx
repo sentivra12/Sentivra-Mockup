@@ -86,7 +86,7 @@ function splitHeadline(text, language) {
 /* ─── sub-components ─────────────────────────────────────────────────────── */
 
 /** Typewriter cycling through service names with blinking caret */
-const Typewriter = ({ items, animate, isRTL }) => {
+const Typewriter = ({ items, animate, isRTL, t }) => {
   const [idx, setIdx]   = useState(0);
   const [shown, setShown] = useState('');
   const [phase, setPhase] = useState('typing'); // typing | pause | erasing
@@ -127,8 +127,8 @@ const Typewriter = ({ items, animate, isRTL }) => {
       aria-live="polite"
       aria-atomic="true"
     >
-      <span style={{ color: 'rgba(255,255,255,0.65)', fontWeight: 400 }}>
-        {isRTL ? 'خدماتنا:' : 'We build:'}
+      <span style={{ color: 'rgba(255,255,255,0.65)', fontWeight: 400 }} dir="auto">
+        {t('hero.weBuild')}
       </span>
       <span style={{ color: '#55C8B1', fontWeight: 700, minWidth: '8ch' }} dir="auto">
         {animate ? shown : items[0]}
@@ -274,7 +274,7 @@ const DesktopHero = ({ hero, trustBadges = [] }) => {
   );
 
   /* ── Headline split ─────────────────────────────────────────────────── */
-  const rawHeadline = hero?.headline || t('hero.defaultHeadline');
+  const rawHeadline = t('hero.headline');
   const { plain, accent } = splitHeadline(rawHeadline, language);
 
   /* ── Trust chips ────────────────────────────────────────────────────── */
@@ -424,7 +424,7 @@ const DesktopHero = ({ hero, trustBadges = [] }) => {
                 style={{ ...enterDelay(0) }}
               >
                 <span
-                  className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider border"
+                  className={`inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider border ${isRTL ? 'flex-row-reverse' : ''}`}
                   style={{
                     background: 'rgba(13,158,130,0.18)',
                     borderColor: 'rgba(13,158,130,0.40)',
@@ -433,7 +433,7 @@ const DesktopHero = ({ hero, trustBadges = [] }) => {
                   }}
                 >
                   <Sparkle size={13} color="#B2F0E0" glow={!lowPower} animate={animate} />
-                  {hero?.badge_text || t('hero.badge')}
+                  <span dir="auto">{hero?.badge_text || t('hero.badge')}</span>
                 </span>
               </div>
 
@@ -452,7 +452,9 @@ const DesktopHero = ({ hero, trustBadges = [] }) => {
                     textWrap: 'balance',
                     hyphens: 'none',
                     textShadow: '0 2px 20px rgba(0,0,0,0.30)',
+                    textAlign: isRTL ? 'right' : 'left',
                   }}
+                  dir={isRTL ? 'rtl' : 'ltr'}
                 >
                   {/* Plain part */}
                   {plain && <span>{plain} </span>}
@@ -495,7 +497,7 @@ const DesktopHero = ({ hero, trustBadges = [] }) => {
                     </span>
                     {/* Sparkle immediately after accent, same inline context → no line gap */}
                     <span
-                      style={{ display:'inline-block', verticalAlign:'middle', marginLeft:4, marginBottom:'0.08em' }}
+                      style={{ display:'inline-block', verticalAlign:'middle', marginLeft: isRTL ? 0 : 4, marginRight: isRTL ? 4 : 0, marginBottom:'0.08em' }}
                     >
                       <Sparkle size={22} color="#B2F0E0" glow={!lowPower} animate={animate} />
                     </span>
@@ -511,10 +513,11 @@ const DesktopHero = ({ hero, trustBadges = [] }) => {
                   fontSize: 'clamp(15px, 1.6vw, 20px)',
                   textShadow: '0 1px 10px rgba(0,0,0,0.20)',
                   letterSpacing: language === 'ar' ? '0' : undefined,
+                  textAlign: isRTL ? 'right' : 'left',
                 }}
-                dir="auto"
+                dir={isRTL ? 'rtl' : 'ltr'}
               >
-                {hero?.subheadline || t('hero.defaultSubheadline')}
+                {t('hero.subheadline')}
               </p>
 
               {/* CTA buttons */}
@@ -524,9 +527,19 @@ const DesktopHero = ({ hero, trustBadges = [] }) => {
               >
                 {/* Primary — white fill, deep brand text, shine sweep */}
                 <a
-                  href={hero?.cta_primary_link || '/contact'}
+                  href="#contact"
+                  onClick={(e) => {
+                    e.preventDefault();
+                    const contactSection = document.getElementById('contact');
+                    if (contactSection) {
+                      contactSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                      contactSection.setAttribute('tabindex', '-1');
+                      contactSection.focus();
+                    }
+                  }}
                   className="group relative overflow-hidden inline-flex items-center justify-center gap-2 font-bold rounded-xl min-h-[48px] px-7 text-brand-900 bg-white shadow-xl transition-all duration-300 hover:shadow-sparkle hover:bg-brand-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-400 focus-visible:ring-offset-2 whitespace-nowrap"
                   style={{ fontSize: '0.9375rem' }}
+                  dir="auto"
                 >
                   {/* Shine sweep overlay */}
                   <span
@@ -542,15 +555,14 @@ const DesktopHero = ({ hero, trustBadges = [] }) => {
                     {hero?.cta_primary_text || t('hero.ctaPrimary')}
                   </span>
                   <span
-                    className={`relative transition-transform duration-200 group-hover:translate-x-1 ${isRTL ? 'rotate-180 group-hover:-translate-x-1' : ''}`}
+                    className={`relative transition-transform duration-200 ${isRTL ? 'rotate-180 group-hover:-translate-x-1' : 'group-hover:translate-x-1'}`}
                     aria-hidden="true"
                   >
                     →
                   </span>
                 </a>
 
-                {/* Secondary — glass border
-                    NOTE: "Our Work" page removed → now points to /mockups */}
+                {/* Secondary — glass border */}
                 <Link
                   to={hero?.cta_secondary_link || '/mockups'}
                   className="inline-flex items-center justify-center gap-2 font-semibold rounded-xl min-h-[48px] px-7 border-2 backdrop-blur-sm transition-all duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-400 focus-visible:ring-offset-2 whitespace-nowrap"
@@ -562,8 +574,9 @@ const DesktopHero = ({ hero, trustBadges = [] }) => {
                   }}
                   onMouseEnter={e => { e.currentTarget.style.borderColor = 'rgba(13,158,130,0.90)'; e.currentTarget.style.background = 'rgba(13,158,130,0.18)'; }}
                   onMouseLeave={e => { e.currentTarget.style.borderColor = 'rgba(13,158,130,0.55)'; e.currentTarget.style.background = 'rgba(13,158,130,0.10)'; }}
+                  dir="auto"
                 >
-                  {hero?.cta_secondary_text || t('home.cta.secondaryButton') || 'View Our Work'}
+                  {hero?.cta_secondary_text || t('hero.ctaSecondary')}
                 </Link>
               </div>
 
@@ -578,11 +591,18 @@ const DesktopHero = ({ hero, trustBadges = [] }) => {
                 >
                   {trustChips.map((chip) => {
                     const ChipIcon = getTrustIcon(chip.icon);
+                    // Map badge titles to translation keys
+                    const badgeKey = chip.title?.toLowerCase().replace(/\s+/g, '');
+                    const translatedTitle = badgeKey === 'professionalsupport' ? t('hero.trustBadgeProfessionalSupport')
+                      : badgeKey === 'highperformance' ? t('hero.trustBadgeHighPerformance')
+                      : badgeKey === 'moderndesign' ? t('hero.trustBadgeModernDesign')
+                      : chip.title;
+                    
                     return (
                       <motion.div
                         key={chip.id}
                         variants={chipItem}
-                        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg backdrop-blur-md border text-xs font-semibold transition-all duration-200 hover:-translate-y-0.5 hover:border-brand-400/70 hover:shadow-glow-sm cursor-default whitespace-nowrap"
+                        className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg backdrop-blur-md border text-xs font-semibold transition-all duration-200 hover:-translate-y-0.5 hover:border-brand-400/70 hover:shadow-glow-sm cursor-default whitespace-nowrap ${isRTL ? 'flex-row-reverse' : ''}`}
                         style={{
                           background: 'rgba(13,158,130,0.14)',
                           borderColor: 'rgba(13,158,130,0.35)',
@@ -590,7 +610,7 @@ const DesktopHero = ({ hero, trustBadges = [] }) => {
                         }}
                       >
                         <ChipIcon className="w-3.5 h-3.5 flex-shrink-0" style={{ color: '#55C8B1' }} aria-hidden="true" />
-                        <span>{chip.title}</span>
+                        <span dir="auto">{translatedTitle}</span>
                       </motion.div>
                     );
                   })}
@@ -603,7 +623,7 @@ const DesktopHero = ({ hero, trustBadges = [] }) => {
                   className="hero-enter-fallback mb-4"
                   style={{ ...enterDelay(500) }}
                 >
-                  <Typewriter items={serviceNames} animate={animate} isRTL={isRTL} />
+                  <Typewriter items={serviceNames} animate={animate} isRTL={isRTL} t={t} />
                 </div>
               )}
 
@@ -616,8 +636,8 @@ const DesktopHero = ({ hero, trustBadges = [] }) => {
                   <span style={{ fontSize:'clamp(22px,2vw,28px)', fontWeight:800, color:'#FFFFFF', fontVariantNumeric:'tabular-nums', lineHeight:1 }}>
                     <CountUp to={publishedServices.length} animate={countStarted && animate} suffix="+" />
                   </span>
-                  <span style={{ fontSize:'clamp(10px,0.9vw,12px)', fontWeight:700, color:'rgba(255,255,255,0.65)', textTransform:'uppercase', letterSpacing:'0.12em', lineHeight:1 }}>
-                    {language === 'ar' ? 'خدمة' : 'Services'}
+                  <span style={{ fontSize:'clamp(10px,0.9vw,12px)', fontWeight:700, color:'rgba(255,255,255,0.65)', textTransform:'uppercase', letterSpacing:'0.12em', lineHeight:1 }} dir="auto">
+                    {t('hero.services')}
                   </span>
                 </div>
               )}

@@ -60,7 +60,7 @@ const ContactPage = () => {
 
   // Contact info from site settings
   const contactInfo = {
-    whatsapp: siteSettings?.whatsapp_number || '201558952126'
+    whatsapp: siteSettings?.whatsapp_number || '01558952126'
   };
 
   const handleScrollToForm = (e) => {

@@ -67,13 +67,18 @@
     "errorOccurred": "حدث خطأ أثناء تحميل المحتوى"
   },
   "hero": {
-    "badge": "شركة برمجيات",
-    "headline": "من الفكرة إلى المنتج الرقمي",
-    "subheadline": "نحوّل أفكارك التجارية إلى حلول برمجية قوية",
-    "defaultHeadline": "من الفكرة إلى المنتج الرقمي الحقيقي",
-    "defaultSubheadline": "نحوّل رؤيتك إلى حلول رقمية قوية.",
-    "ctaPrimary": "ابدأ مشروعك",
-    "ctaSecondary": "اعرف المزيد",
+    "badge": "دعم احترافي",
+    "headline": "من الأفكار إلى حلول رقمية حقيقية",
+    "subheadline": "نحوّل أفكار عملك إلى حلول برمجية قوية",
+    "defaultHeadline": "من الأفكار إلى حلول رقمية حقيقية",
+    "defaultSubheadline": "نحوّل أفكار عملك إلى حلول برمجية قوية",
+    "ctaPrimary": "ابدأ الآن",
+    "ctaSecondary": "شاهد أعمالنا",
+    "weBuild": "خدماتنا:",
+    "services": "خدمة",
+    "trustBadgeProfessionalSupport": "دعم احترافي",
+    "trustBadgeHighPerformance": "أداء عالٍ",
+    "trustBadgeModernDesign": "تصميم عصري",
     "playVideo": "تشغيل الفيديو",
     "pauseVideo": "إيقاف الفيديو",
     "scrollDown": "انتقل للأسفل",
@@ -189,6 +194,19 @@
       "contactTitle": "تواصل معنا",
       "email": "البريد الإلكتروني",
       "phone": "الهاتف"
+    },
+    "contact": {
+      "eyebrow": "لنعمل معاً",
+      "title": "تواصل معنا",
+      "subtitle": "اختر الطريقة التي تفضلها للتواصل",
+      "whatsappTitle": "استجابة سريعة",
+      "whatsappDesc": "احصل على ردود فورية عبر واتساب",
+      "whatsappBenefit1": "رد فوري في غضون دقائق",
+      "whatsappBenefit2": "محادثة مباشرة مع فريقنا",
+      "whatsappBenefit3": "متاح على مدار الساعة للأسئلة السريعة",
+      "whatsappButton": "تواصل عبر واتساب",
+      "formTitle": "أرسل لنا رسالة",
+      "formDesc": "املأ النموذج وسنتواصل معك خلال 24 ساعة"
     }
   },
   "services": {

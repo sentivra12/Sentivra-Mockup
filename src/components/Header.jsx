@@ -24,12 +24,27 @@ const Header = () => {
     location.pathname.startsWith(path)
   );
 
-  /* ── Scroll state ───────────────────────────────────────────────────── */
+  /* ── Hash tracking + Scroll state───────────────────────────────────── */
+  const [onDarkHero, setOnDarkHero] = useState(false);
+  
   useEffect(() => {
-    const onScroll = () => setIsScrolled(window.scrollY > 10);
+    const onScroll = () => {
+      setIsScrolled(window.scrollY > 10);
+      
+      // Detect if we're over a dark hero (service details pages)
+      const heroEl = document.querySelector('[data-hero-dark="true"]');
+      if (heroEl) {
+        const heroRect = heroEl.getBoundingClientRect();
+        setOnDarkHero(heroRect.top < 80 && heroRect.bottom > 0);
+      } else {
+        setOnDarkHero(false);
+      }
+    };
+    
+    onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => window.removeEventListener('scroll', onScroll);
-  }, []);
+  }, [location.pathname]);
 
   /* ── Hash tracking ──────────────────────────────────────────────────── */
   useEffect(() => {
@@ -68,6 +83,8 @@ const Header = () => {
         'fixed top-0 left-0 right-0 z-50 transition-all duration-300',
         isScrolled
           ? 'bg-white/90 dark:bg-brand-950/90 backdrop-blur-md shadow-md shadow-brand-900/10 border-b border-brand-100/60 dark:border-brand-800/40'
+          : onDarkHero
+          ? 'bg-transparent'
           : 'bg-transparent',
       ].join(' ')}
     >
@@ -81,8 +98,8 @@ const Header = () => {
             className="focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2 rounded-lg"
             aria-label="Sentivra home"
           >
-            {/* Logo: white on dark hero (not scrolled); auto (theme-aware) elsewhere */}
-            {!isScrolled && !hasLightHero ? (
+            {/* Logo: light on dark hero (not scrolled); auto elsewhere */}
+            {!isScrolled && onDarkHero ? (
               <Logo variant="light" size={32} />
             ) : (
               <Logo variant="auto" size={32} />
@@ -98,6 +115,17 @@ const Header = () => {
               const isActive = item.exact
                 ? location.pathname === item.path
                 : location.pathname.startsWith(item.path);
+              
+              const linkClasses = [
+                'font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2 rounded-md px-2 py-1',
+                !isScrolled && onDarkHero
+                  ? isActive
+                    ? 'text-white'
+                    : 'text-white/80 hover:text-white'
+                  : isActive
+                  ? 'text-brand-700 dark:text-brand-400'
+                  : 'text-text hover:text-brand-700 dark:text-text-muted dark:hover:text-brand-400'
+              ].join(' ');
 
               return (
                 <Link

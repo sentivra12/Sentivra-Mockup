@@ -10,7 +10,7 @@ import { useTranslation } from '@/i18n/useTranslation';
 import { getAttributionForSubmission } from '@/lib/attribution';
 import { analytics } from '@/lib/analytics';
 
-const ContactForm = ({ selectedMockup = null, onRemoveMockup = null }) => {
+const ContactForm = ({ selectedMockup = null, onRemoveMockup = null, prefillService = null }) => {
   const { toast } = useToast();
   const { t, language } = useTranslation();
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -40,20 +40,28 @@ const ContactForm = ({ selectedMockup = null, onRemoveMockup = null }) => {
 
   const [sameAsPhone, setSameAsPhone] = useState(false);
 
-  // Pre-fill from mockup selection
+  // Pre-fill from mockup selection or service preference
   useEffect(() => {
+    let prefillText = '';
+    
     if (selectedMockup) {
       const mockupTitle = language === 'ar' ? selectedMockup.title_ar : selectedMockup.title_en;
-      const prefix = language === 'ar' 
+      prefillText = language === 'ar' 
         ? `أنا مهتم بتصميم "${mockupTitle}". `
         : `I'm interested in the "${mockupTitle}" mockup design. `;
-      
+    } else if (prefillService) {
+      prefillText = language === 'ar'
+        ? `أرغب في معرفة المزيد عن ${prefillService}. `
+        : `I'd like to learn more about ${prefillService}. `;
+    }
+    
+    if (prefillText) {
       setFormData(prev => ({
         ...prev,
-        projectDetails: prefix + (prev.projectDetails || '')
+        projectDetails: prefillText + (prev.projectDetails || '')
       }));
     }
-  }, [selectedMockup, language]);
+  }, [selectedMockup, prefillService, language]);
 
   // Sync WhatsApp with Phone if checkbox is checked
   useEffect(() => {

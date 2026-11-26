@@ -7,6 +7,10 @@
 @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,700;1,800&display=swap');
 /* IBM Plex Sans Arabic — Arabic body & headings */
 @import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&display=swap');
+/* Inter — premium body text */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+/* JetBrains Mono — labels/indices */
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&display=swap');
 
 /* ─── Design tokens ───────────────────────────────────────────────────────── */
 @layer base {
@@ -927,3 +931,191 @@ main section.py-20,
 main div.py-20 { padding-top: 4.25rem; padding-bottom: 4.25rem; }
 main section.py-24,
 main div.py-24 { padding-top: 5rem; padding-bottom: 5rem; }
+
+/* ═══════════════════════════════════════════════════════════════════════
+   PREMIUM SERVICES ANIMATIONS
+═══════════════════════════════════════════════════════════════════════ */
+
+@keyframes glow-pulse {
+  0%, 100% { opacity: 0.4; }
+  50% { opacity: 0.8; }
+}
+
+.glow-pulse {
+  animation: glow-pulse var(--glow-pulse-duration, 2s) ease-in-out infinite;
+}
+
+.border-beam {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.5s ease;
+}
+
+.group:hover .border-beam {
+  opacity: 1;
+  background: conic-gradient(
+    from 0deg,
+    transparent,
+    rgba(13, 158, 130, 0.3),
+    transparent 60deg
+  );
+  animation: border-beam-rotate var(--border-beam-duration, 4s) linear infinite;
+  border-radius: inherit;
+  mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  mask-composite: exclude;
+  -webkit-mask-composite: xor;
+  padding: 1px;
+}
+
+@keyframes border-beam-rotate {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.preview-panel-container {
+  animation: preview-fade-in 0.5s ease-out;
+}
+
+@keyframes preview-fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.scrollbar-hide {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
+}
+
+/* Service Visuals Animations */
+@keyframes shimmer-pulse {
+  0%, 100% { opacity: 0.3; }
+  50% { opacity: 0.8; }
+}
+
+@keyframes card-scroll {
+  0% { transform: translateY(0); }
+  100% { transform: translateY(-10px); }
+}
+
+@keyframes notification-pop {
+  0%, 100% { transform: scale(0.9); opacity: 0; }
+  10%, 90% { transform: scale(1); opacity: 1; }
+}
+
+@keyframes data-pulse {
+  0% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.3; transform: scale(0.5); }
+  100% { opacity: 1; transform: scale(1); }
+}
+
+@keyframes deal-move {
+  0%, 30% { transform: translateX(0); }
+  33%, 63% { transform: translateX(120px); }
+  66%, 96% { transform: translateX(240px); }
+  100% { transform: translateX(0); }
+}
+
+@keyframes bar-grow {
+  from { transform: scaleY(0); }
+  to { transform: scaleY(1); }
+}
+
+@keyframes chat-appear {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes node-glow {
+  0%, 100% { opacity: 0.5; filter: drop-shadow(0 0 8px rgba(13,158,130,0.4)); }
+  50% { opacity: 1; filter: drop-shadow(0 0 16px rgba(13,158,130,0.8)); }
+}
+
+.shimmer-pulse {
+  animation: shimmer-pulse 2s ease-in-out infinite;
+}
+
+.card-scroll {
+  animation: card-scroll 3s ease-in-out infinite alternate;
+}
+
+.notification-pop {
+  animation: notification-pop 4s ease-in-out infinite;
+}
+
+.data-pulse {
+  animation: data-pulse 2s ease-in-out infinite;
+}
+
+.deal-move {
+  animation: deal-move 6s ease-in-out infinite;
+}
+
+.bar-grow {
+  animation: bar-grow 0.8s ease-out forwards;
+}
+
+.chat-appear {
+  animation: chat-appear 0.5s ease-out forwards;
+}
+
+.node-glow {
+  animation: node-glow 3s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .shimmer-pulse,
+  .card-scroll,
+  .notification-pop,
+  .data-pulse,
+  .deal-move,
+  .bar-grow,
+  .chat-appear,
+  .node-glow {
+    animation: none;
+  }
+}
+
+/* Tech marquee animation */
+.tech-marquee {
+  overflow: hidden;
+  position: relative;
+  width: 100%;
+}
+
+.tech-marquee-content {
+  display: flex;
+  animation: marquee 30s linear infinite;
+  will-change: transform;
+}
+
+.tech-marquee:hover .tech-marquee-content {
+  animation-play-state: paused;
+}
+
+@keyframes marquee {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tech-marquee-content {
+    animation: none;
+  }
+}

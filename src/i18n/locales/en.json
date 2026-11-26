@@ -67,13 +67,18 @@
     "errorOccurred": "An error occurred while loading content"
   },
   "hero": {
-    "badge": "Software Company",
-    "headline": "From Ideas to Real Digital Products",
+    "badge": "Professional Support",
+    "headline": "From Ideas to Real Digital Solutions",
     "subheadline": "We transform your business ideas into powerful software solutions",
-    "defaultHeadline": "From ideas to real digital products",
-    "defaultSubheadline": "We transform your vision into powerful digital solutions.",
-    "ctaPrimary": "Start Your Project",
-    "ctaSecondary": "Learn More",
+    "defaultHeadline": "From Ideas to Real Digital Solutions",
+    "defaultSubheadline": "We transform your business ideas into powerful software solutions",
+    "ctaPrimary": "Get Started",
+    "ctaSecondary": "View Our Work",
+    "weBuild": "We build:",
+    "services": "Services",
+    "trustBadgeProfessionalSupport": "Professional Support",
+    "trustBadgeHighPerformance": "High Performance",
+    "trustBadgeModernDesign": "Modern Design",
     "playVideo": "Play video",
     "pauseVideo": "Pause video",
     "scrollDown": "Scroll down",
@@ -189,6 +194,19 @@
       "contactTitle": "Get in Touch",
       "email": "Email",
       "phone": "Phone"
+    },
+    "contact": {
+      "eyebrow": "Let's Work Together",
+      "title": "Get in Touch",
+      "subtitle": "Choose how you'd like to reach us",
+      "whatsappTitle": "Quick Response",
+      "whatsappDesc": "Get instant replies via WhatsApp",
+      "whatsappBenefit1": "Instant response within minutes",
+      "whatsappBenefit2": "Direct conversation with our team",
+      "whatsappBenefit3": "Available 24/7 for quick questions",
+      "whatsappButton": "Chat on WhatsApp",
+      "formTitle": "Send Us a Message",
+      "formDesc": "Fill out the form and we'll get back to you within 24 hours"
     }
   },
   "services": {
