@@ -18,8 +18,10 @@ const ServicesPage = lazy(lazyWithRetry(() => import('@/pages/ServicesPage')));
 const ServicesPageRound1 = lazy(lazyWithRetry(() => import('@/pages/ServicesPageRound1')));
 const MockupsPageRound5 = lazy(lazyWithRetry(() => import('@/pages/MockupsPageRound5')));
 const MockupDetailPage = lazy(lazyWithRetry(() => import('@/pages/MockupDetailPage')));
-const AboutPage = lazy(lazyWithRetry(() => import('@/pages/AboutPage')));
-const ContactPage = lazy(lazyWithRetry(() => import('@/pages/ContactPage')));
+const AboutPage = lazy(lazyWithRetry(() => import('@/pages/AboutPagePremium')));
+const AboutPageOld = lazy(lazyWithRetry(() => import('@/pages/AboutPage')));
+const ContactPage = lazy(lazyWithRetry(() => import('@/pages/ContactPagePremium')));
+const ContactPageOld = lazy(lazyWithRetry(() => import('@/pages/ContactPage')));
 const ServiceDetailPage = lazy(lazyWithRetry(() => import('@/pages/ServiceDetailPage')));
 const ServiceDetailPagePremium = lazy(lazyWithRetry(() => import('@/pages/ServiceDetailPagePremium')));
 const NotFoundPage = lazy(lazyWithRetry(() => import('@/pages/NotFoundPage')));
@@ -129,7 +131,9 @@ function App() {
                     <Route path="/mockups" element={<MockupsPageRound5 />} />
                     <Route path="/mockups/:slug" element={<MockupDetailPage />} />
                     <Route path="/about" element={<AboutPage />} />
+                    <Route path="/about-old" element={<AboutPageOld />} />
                     <Route path="/contact" element={<ContactPage />} />
+              <Route path="/contact-old" element={<ContactPageOld />} />
                     <Route path="*" element={<NotFoundPage />} />
                   </Routes>
                 </RouteErrorBoundary>

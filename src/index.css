@@ -458,6 +458,17 @@ html[lang="ar"] * { letter-spacing: normal; }
   100% { background-position: -200% 0; }
 }
 
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-4px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+  }
+}
+
 @keyframes sparkle-pulse {
   0%, 100% { opacity: 1; transform: scale(1) rotate(0deg); }
   50%       { opacity: 0.75; transform: scale(1.15) rotate(10deg); }
@@ -677,6 +688,48 @@ html[lang="ar"] * { letter-spacing: normal; }
 }
 html[data-motion="calm"] .text-gradient-brand {
   animation: none;
+}
+
+/* ═══ ROBUST GRADIENT TEXT ACCENT - NEVER INVISIBLE ═══ */
+/* Light theme: deep emerald shades (AA contrast on white/mint) */
+/* Dark theme: bright emerald/teal */
+.text-gradient-accent {
+  /* Solid fallback - always visible */
+  color: #059669;
+  display: inline;
+  padding-bottom: 0.08em;
+}
+
+@supports ((-webkit-background-clip: text) or (background-clip: text)) {
+  .text-gradient-accent {
+    background-image: linear-gradient(90deg, #059669 0%, #10b981 50%, #14b8a6 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+}
+
+/* Dark theme: brighter gradient */
+html.dark .text-gradient-accent {
+  color: #10b981;
+}
+
+@supports ((-webkit-background-clip: text) or (background-clip: text)) {
+  html.dark .text-gradient-accent {
+    background-image: linear-gradient(90deg, #34d399 0%, #10b981 50%, #2dd4bf 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+}
+
+/* Forced colors / high contrast: use solid color */
+@media (forced-colors: active) {
+  .text-gradient-accent {
+    -webkit-text-fill-color: unset;
+    color: LinkText;
+    background: none;
+  }
 }
 
 /* Underline draw-on animation */
@@ -1116,6 +1169,48 @@ main div.py-24 { padding-top: 5rem; padding-bottom: 5rem; }
 
 @media (prefers-reduced-motion: reduce) {
   .tech-marquee-content {
+    animation: none;
+  }
+}
+
+/* Tech marquee animation (CSS-only, pauses on hover, static under reduced motion) */
+.tech-marquee-wrapper {
+  position: relative;
+}
+
+.tech-marquee {
+  animation: marquee 40s linear infinite;
+}
+
+.tech-marquee-rtl {
+  animation: marquee-rtl 40s linear infinite;
+}
+
+.tech-marquee-wrapper:hover .tech-marquee {
+  animation-play-state: paused;
+}
+
+@keyframes marquee {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes marquee-rtl {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(50%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tech-marquee,
+  .tech-marquee-rtl {
     animation: none;
   }
 }

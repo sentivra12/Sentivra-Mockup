@@ -5,7 +5,7 @@ export const contactInfo = {
   email: 'info@sentivra-tech.com',
   phone: '01035141388',
   whatsapp: '01558952126',
-  location: 'Cairo, Egypt'
+  location: 'Sadat City, Egypt'
 };
 
 // Countries list for dropdown

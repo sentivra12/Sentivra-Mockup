@@ -5,6 +5,7 @@ import InverseSurface from '@/components/ui/InverseSurface';
 import Logo from '@/components/ui/Logo';
 import { useSiteSettings, useServices } from '@/hooks/useContent';
 import { useTranslation } from '@/i18n/useTranslation';
+import { CONTACT_INFO } from '@/data/sharedConstants';
 
 /* ─── Compact Footer ────────────────────────────────────────────────────────
    Phone  ≤ 768 px  → target ≤ 320 px tall
@@ -23,7 +24,7 @@ const Footer = () => {
 
   const email    = siteSettings?.primary_email  || 'info@sentivra-tech.com';
   const phone    = siteSettings?.primary_phone  || '01035141388';
-  const loc      = siteSettings?.location       || t('footer.location');
+  const loc      = siteSettings?.location       || CONTACT_INFO.address || t('footer.location');
   const tagline  = language === 'ar'
     ? (siteSettings?.footer_description_ar || t('footer.tagline'))
     : (siteSettings?.footer_description_en || t('footer.tagline'));
